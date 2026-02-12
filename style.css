@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: hsl(232, 13%, 33%);
+  background-color: hsl(240, 78%, 98%);
+
+  background-image:
+    url("./images/two.png"),
+    url("./images/one.png");
+  background-repeat: no-repeat, no-repeat;
+  background-position: top right, bottom left;
+  background-size: 320px, 320px;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+/* title */
+h1 {
+  font-size: 24px;
+  margin-bottom: 35px;
+}
+/* toggle */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 60px;
+  font-size: 13px;
+  color: hsl(233, 13%, 49%);
+}
+
+/* Slider */
+.toggle-switch {
+  position: relative;
+  width: 52px;
+  height: 26px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+}
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(hsl(236, 72%, 79%),
+      hsl(237, 63%, 64%));
+  border-radius: 20px;
+  cursor: pointer;
+}
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s;
+}
+
+.toggle-switch input:checked+.toggle-slider::before {
+  transform: translateX(26px);
+}
+/* cards layout desktop */
+.cards {
+  display: flex;
+  justify-content: center;
+}
+/* normal card */
+.card {
+  width: 320px;
+  background: white;
+  padding: 48px 28px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Left card radius */
+.card:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+/* Right card radius */
+.card:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.card:last-child {
+  border-radius: 0 10px 10px 0;
+}
+/* middle card */
+.featured {
+  background: linear-gradient(hsl(236, 72%, 79%),
+      hsl(237, 63%, 64%));
+  color: white;
+  padding-top: 65px;
+  padding-bottom: 65px;
+  margin-top: -20px;
+  margin-bottom: -20px;
+
+  border-radius: 10px;
+  z-index: 2;
+}
+/* card text */
+.card h2 {
+  font-size: 16px;
+  margin-bottom: 18px;
+  color: hsl(233, 13%, 49%);
+}
+
+.featured h2 {
+  color: white;
+}
+
+.price {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.card ul {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.card li {
+  font-size: 13px;
+  padding: 12px 0;
+  color: hsl(232, 13%, 33%); /* darker text */
+  border-top: 1px solid hsl(234, 14%, 74%);
+}
+
+
+.card li:last-child {
+  border-bottom: 1px solid hsl(234, 14%, 74%);
+}
+
+.featured li {
+  color: white;
+}
+/* buttons */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  background: linear-gradient(hsl(236, 72%, 79%),
+      hsl(237, 63%, 64%));
+  color: white;
+}
+
+.featured button {
+  background: white;
+  color: hsl(237, 63%, 64%);
+}
+/* mobile view */
+@media (max-width: 375px) {
+
+  body {
+    background-image: url("./images/two.png");
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: 260px;
+  }
+
+  .container {
+    padding: 40px 16px;
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .card,
+  .featured {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    padding-top: 90px;
+    padding-bottom: 90px;
+    padding-left: 22px;
+    padding-right: 22px;
+
+    border-radius: 10px;
+  }
+  .featured {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+/* price toggle */
+.price .monthly {
+  display: none;
+}
+
+/* =====================
+   PRICE TOGGLE (MOBILE SAFE)
+===================== */
+
+/* Hide real checkbox */
+.price-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Default: show annual */
+.price .monthly {
+  display: none;
+}
+/* When toggle is checked → show monthly */
+.price-toggle:checked~.cards .annual {
+  display: none;
+}
+.price-toggle:checked~.cards .monthly {
+  display: inline;
+}
+/* Move toggle knob */
+.price-toggle:checked+.toggle .toggle-slider::before {
+  transform: translateX(26px);
+}
